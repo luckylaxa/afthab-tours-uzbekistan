@@ -654,44 +654,88 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .tl-bus svg { display: block; width: 46px; height: 22px; }
 .road { display: none; }
 
-/* Laptops and desktops with room: the days slide sideways while the bus drives along the road */
+/* Laptops and desktops with room: days and places slide sideways while the bus drives along the road */
+.stopcard, .day-hint { display: none; }
 #itinerary.hz-on .hz-pin {
   position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden;
   display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 80px 0 16px;
 }
 #itinerary.hz-on .hz-wrap { max-width: none; padding: 0; flex: 1 1 auto; min-height: 0; display: flex; }
 #itinerary.hz-on .timeline {
-  --card: min(1180px, 84vw);
-  display: flex; gap: 28px; align-items: stretch; width: max-content; height: 100%;
-  padding: 0 calc((100vw - var(--card)) / 2); will-change: transform;
+  --card: min(1060px, 76vw);
+  --pc: clamp(320px, 28vw, 440px);
+  display: flex; gap: 24px; align-items: stretch; width: max-content; height: 100%;
+  padding: 0 50vw; will-change: transform;
 }
 #itinerary.hz-on .timeline::before, #itinerary.hz-on .timeline-fill,
 #itinerary.hz-on .tl-bus, #itinerary.hz-on .day::before { display: none; }
-#itinerary.hz-on .day {
-  flex: 0 0 var(--card); width: var(--card); height: 100%; overflow: hidden;
-  opacity: 0.38; filter: none; transform: scale(0.95);
+#itinerary.hz-on .day, #itinerary.hz-on .stopcard {
+  height: 100%; overflow: hidden;
+  opacity: 0.4; filter: none; transform: scale(0.95);
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
-#itinerary.hz-on .day.is-active { opacity: 1; transform: none; }
-#itinerary.hz-on .day-end { align-self: center; height: auto; }
-#itinerary.hz-on .day.has-media { grid-template-columns: minmax(230px, 0.62fr) 3fr; }
-#itinerary.hz-on .day.has-media .day-body { grid-template-columns: 0.95fr 2fr; column-gap: 32px; padding: 28px 32px; }
+#itinerary.hz-on .day { flex: 0 0 var(--card); width: var(--card); }
+#itinerary.hz-on .day.is-active, #itinerary.hz-on .stopcard.is-active { opacity: 1; transform: none; }
+#itinerary.hz-on .day-end { flex-basis: min(820px, 64vw); width: min(820px, 64vw); align-self: center; height: auto; }
+#itinerary.hz-on .day.has-media { grid-template-columns: minmax(260px, 0.85fr) 2fr; }
+#itinerary.hz-on .day.has-media .day-body { grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 32px 36px; }
 #itinerary.hz-on .day-intro { gap: 14px; }
-#itinerary.hz-on .day.has-media .day-details {
-  grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 0; padding-left: 32px;
+#itinerary.hz-on .day.has-media .day-details { grid-template-columns: 1fr; row-gap: 22px; padding-left: 32px; }
+/* The place cards that follow show each place, so the list stays for screen readers only */
+#itinerary.hz-on .day-details > :first-child {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-#itinerary.hz-on .day-details > :first-child { grid-row: 1 / 4; }
-#itinerary.hz-on .day-details > :not(:first-child) { margin-bottom: 18px; }
-#itinerary.hz-on .day.has-media .places { display: block; }
-#itinerary.hz-on .places li { padding: 7px 0; }
+#itinerary.hz-on .day-hint {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 4px;
+  font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-fg);
+}
+#itinerary.hz-on .day-hint svg { width: 18px; height: 18px; animation: nudge 1.6s var(--ease) infinite; }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+/* One big card for every place to visit */
+#itinerary.hz-on .stopcard {
+  display: flex; flex-direction: column; flex: 0 0 var(--pc); width: var(--pc);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.sc-media { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--bg-3); }
+.sc-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: translateX(var(--px, 0px)) scale(1.12); will-change: transform;
+}
+.sc-art {
+  position: relative; flex: 1 1 auto; min-height: 0; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 100%, rgba(255, 221, 0, 0.1), transparent 60%),
+    repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 22px),
+    var(--bg-3);
+}
+.sc-big {
+  font: 700 clamp(120px, 13vw, 210px)/1 var(--sans); letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 2px var(--line-2);
+}
+.sc-city {
+  position: absolute; left: 24px; top: 22px;
+  font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.sc-body { flex: none; display: grid; gap: 10px; justify-items: start; padding: 22px 26px 26px; }
+.sc-num { font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-fg); }
+.sc-name { margin: 0; font-size: clamp(24px, 2.1vw, 32px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+.sc-note { margin: 0; font-size: 17px; color: var(--muted); }
+.sc-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  font-size: 15px; line-height: 1.3; border: 1px solid var(--chip-yes-line);
+  color: var(--chip-yes-fg); background: var(--chip-yes-bg);
+}
+.sc-badge svg { width: 18px; height: 18px; flex: none; }
 
 @media (max-height: 860px) {
   #itinerary.hz-on .hz-pin { padding-top: 76px; gap: 12px; }
-  #itinerary.hz-on .day.has-media .day-body { padding: 22px 28px; }
+  #itinerary.hz-on .day.has-media .day-body { padding: 24px 28px; }
   #itinerary.hz-on .chips { gap: 6px; }
   #itinerary.hz-on .chips li { padding: 5px 10px; font-size: 14px; }
-  #itinerary.hz-on .places li { padding: 5px 0; }
-  #itinerary.hz-on .day-details > :not(:first-child) { margin-bottom: 12px; }
+  #itinerary.hz-on .day.has-media .day-details { row-gap: 14px; }
+  .sc-body { gap: 8px; padding: 18px 22px 22px; }
 }
 #itinerary.hz-on .road { display: block; position: relative; flex: none; width: min(1180px, 84vw); height: 84px; margin: 0 auto; }
 .road-line {
@@ -788,6 +832,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
   .poster { transform: none; }
   .day-media img { transform: scale(1.02); }
   .tl-bus { display: none; }
+  .sc-media img { transform: none; }
 }
 
 @media print {

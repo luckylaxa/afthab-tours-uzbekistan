@@ -82,9 +82,10 @@
   var road = document.querySelector('.road');
   var roadBus = document.querySelector('.road-bus');
   var stops = document.querySelectorAll('.stop');
-  var hzOn = false, hzMax = 0;
+  var items = timeline ? timeline.querySelectorAll('.day, .stopcard') : [];
+  var hzOn = false, hzMax = 0, hzRate = 0.85, centers = [], dayC = [], scImgs = [];
 
-  /* Pin the itinerary and slide the days sideways, only when every day fits the screen */
+  /* Pin the itinerary and slide the days and their places sideways, only when every day fits the screen */
   function setupHz() {
     if (!sec || !hz || days.length < 2) return;
     sec.classList.remove('hz-on');
@@ -97,10 +98,19 @@
       days[i].classList.add('in');
       if (days[i].scrollHeight > days[i].clientHeight + 2) { sec.classList.remove('hz-on'); return; }
     }
-    hzMax = (days[1].offsetLeft - days[0].offsetLeft) * (days.length - 1);
-    hz.style.height = (window.innerHeight + hzMax) + 'px';
+    centers = []; dayC = []; scImgs = [];
+    for (var j = 0; j < items.length; j++) {
+      var c = items[j].offsetLeft + items[j].offsetWidth / 2;
+      centers.push(c);
+      if (items[j].classList.contains("day")) dayC.push(c);
+      var im = items[j].querySelector('.sc-media img');
+      if (im) scImgs.push([j, im]);
+    }
+    hzMax = centers[centers.length - 1] - centers[0];
+    hz.style.height = (window.innerHeight + hzMax * hzRate) + 'px';
     hzOn = true;
   }
+
   var ticking = false;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -129,15 +139,28 @@
       poster.style.setProperty('--scale', (0.94 + p * 0.06).toFixed(3));
     }
     if (hzOn) {
-      var hp = clamp(-hz.getBoundingClientRect().top / hzMax, 0, 1);
-      var pos = hp * (days.length - 1);
-      timeline.style.transform = 'translate3d(' + (-hp * hzMax).toFixed(1) + 'px,0,0)';
-      for (var k = 0; k < days.length; k++) days[k].classList.toggle('is-active', k === Math.round(pos));
-      for (var m = 0; m < stops.length; m++) stops[m].classList.toggle('on', pos >= m - 0.15);
+      var hp = clamp(-hz.getBoundingClientRect().top / (hzMax * hzRate), 0, 1);
+      var t = centers[0] + hp * hzMax;
+      var vw = window.innerWidth;
+      timeline.style.transform = 'translate3d(' + (vw / 2 - t).toFixed(1) + 'px,0,0)';
+      var best = 0;
+      for (var k = 1; k < centers.length; k++) if (Math.abs(centers[k] - t) < Math.abs(centers[best] - t)) best = k;
+      for (var q = 0; q < items.length; q++) items[q].classList.toggle('is-active', q === best);
+      /* Which day the bus is in: day n sits exactly on stop n of the road */
+      var pos = 0;
+      for (var g = 0; g < dayC.length - 1; g++) {
+        if (t >= dayC[g]) pos = g + clamp((t - dayC[g]) / (dayC[g + 1] - dayC[g]), 0, 1);
+      }
+      var rp = pos / (dayC.length - 1);
+      for (var m = 0; m < stops.length; m++) stops[m].classList.toggle('on', pos >= m - 0.02);
       if (road && roadBus) {
-        road.style.setProperty('--rp', hp.toFixed(4));
-        roadBus.style.setProperty('--bx', (hp * road.clientWidth).toFixed(1) + 'px');
-        road.style.setProperty('--spin', (hp * hzMax * 2.2).toFixed(0) + 'deg');
+        road.style.setProperty('--rp', rp.toFixed(4));
+        roadBus.style.setProperty('--bx', (rp * road.clientWidth).toFixed(1) + 'px');
+        road.style.setProperty('--spin', ((t - centers[0]) * 0.8).toFixed(0) + 'deg');
+      }
+      for (var z = 0; z < scImgs.length; z++) {
+        var dx = centers[scImgs[z][0]] - t;
+        if (Math.abs(dx) < vw) scImgs[z][1].style.setProperty('--px', (dx * -0.06).toFixed(1) + 'px');
       }
     } else if (timeline && fill) {
       var tr = timeline.getBoundingClientRect();

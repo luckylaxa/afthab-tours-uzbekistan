@@ -46,5 +46,5 @@ Hostinger tells browsers to cache files for 7 days. After any change to `css/sty
 
 ## Itinerary bus
 
-- **Laptops and desktops** (at least 1100px wide) pin the itinerary and slide the days sideways as you scroll, with a bus driving along a road with one stop per day. This only switches on if every day card fits the screen height. Otherwise, and for visitors who prefer reduced motion, the normal vertical timeline shows.
+- **Laptops and desktops** (at least 1100px wide) pin the itinerary and slide the days sideways as you scroll, with a bus driving along a road with one stop per day. Each day card is followed by one big card per place to visit, with a photo where an accurately labelled one exists and a numbered card otherwise. This only switches on if every day card fits the screen height. Otherwise, and for visitors who prefer reduced motion, the normal vertical timeline shows.
 - **Phones** keep the vertical timeline, with a small bus riding down the yellow line.
