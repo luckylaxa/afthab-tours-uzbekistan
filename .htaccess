@@ -1,0 +1,11 @@
+# Speed: let the Hostinger CDN edge keep the page, so visitors skip the slow trip to the origin.
+# Browsers still check for a fresh copy each visit. The CDN cache is purged on every deploy.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, s-maxage=86400"
+  </FilesMatch>
+  # CSS, JS and images carry a ?v= version in their links, fonts never change.
+  <FilesMatch "\.(css|js|webp|jpg|png|woff2|ico)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+</IfModule>

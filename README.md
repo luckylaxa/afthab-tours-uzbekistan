@@ -27,9 +27,11 @@ favicon-32.png
 
 1. hPanel > Websites > Add website (or Domains > Subdomains) and create the site this page will live on, for example `uzbekistan.afthabtours.com`. Keep it separate from any existing site.
 2. Open that website's File Manager and go into its `public_html` folder.
-3. Upload `index.html`, `favicon.ico`, `favicon-32.png` and the `css`, `js` and `images` folders. Keep the folder structure exactly as it is.
+3. Upload `index.html`, `.htaccess`, `favicon.ico`, `favicon-32.png` and the `css`, `js`, `fonts` and `images` folders. Keep the folder structure exactly as it is.
 4. Enable SSL for the domain (hPanel > Security > SSL) so the page opens on https.
-5. Open the URL on your phone and tap the WhatsApp button to test.
+5. Turn on the website's cache (hPanel > Websites > Performance > Cache) so the Hostinger CDN serves the page from its edge.
+6. After every later upload, clear the cache (hPanel > Websites > Performance > Cache > Clear cache) so the new page shows at once.
+7. Open the URL on your phone and tap the WhatsApp button to test.
 
 All paths are relative, so the page also works from a subfolder (for example `public_html/uzbekistan/`).
 
@@ -43,9 +45,9 @@ The page has `<meta name="robots" content="noindex, nofollow">` so it stays out 
 
 ## Updating CSS or JS
 
-Speed (Lighthouse 100 target): fonts are self-hosted and preloaded, the hero has 720/900/1200/1600px versions with a matching preload, and everything below the first screen waits until it is near: the photo ring starts (and fetches its photos) only as it comes close, gallery photos sit in fixed 4:5 frames with `content-visibility: auto`, the itinerary is laid out and set up only when it is about 1200px away, and the lower text sections use `content-visibility: auto` with their usual heights reserved in `css/style.css`. If a lower section's content changes a lot, update its `contain-intrinsic-size` height there.
+Speed (Lighthouse 100 target): fonts are self-hosted and preloaded, the hero has 720/900/1200/1600px versions with a matching preload, and everything below the first screen waits until it is near: the photo ring starts (and fetches its photos) only as it comes close, gallery photos sit in fixed 4:5 frames with `content-visibility: auto`, the itinerary is laid out and set up only when it is about 1200px away, and the lower text sections use `content-visibility: auto` with their usual heights reserved in `css/style.css`. If a lower section's content changes a lot, update its `contain-intrinsic-size` height there. The Geist font files are trimmed to the 400 to 600 weights and the Latin characters the page uses (the `latin-ext` files cover the rest). `.htaccess` lets browsers keep the versioned CSS, JS, images and fonts for a year.
 
-Hostinger tells browsers to cache files for 7 days. After any change to `css/style.css`, `js/main.js` or an image, bump the `?v=` number in `index.html` (the CSS, JS and every `images/` link carry it) so phones load the new files.
+`.htaccess` tells browsers to cache CSS, JS, images and fonts for a year. After any change to `css/style.css`, `js/main.js` or an image, bump the `?v=` number in `index.html` (the CSS, JS and every `images/` link carry it) so phones load the new files.
 
 ## Itinerary bus
 
