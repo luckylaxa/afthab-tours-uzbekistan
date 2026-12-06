@@ -162,6 +162,28 @@
     requestAnimationFrame(frame);
   }
 
+  /* 5b. Gallery arrows (swipe works on its own) */
+  var gal = document.querySelector('[data-gallery]');
+  if (gal) {
+    var track = gal.querySelector('.gallery-track');
+    var btns = gal.querySelectorAll('.g-btn');
+    var update = function () {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft >= max;
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = track.querySelector('.g-card');
+        var step = card ? card.getBoundingClientRect().width + 14 : track.clientWidth * 0.8;
+        track.scrollBy({ left: step * parseInt(b.getAttribute('data-dir'), 10), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   /* 6. Dark / light theme switch (choice is remembered on this device only) */
   var root = document.documentElement;
   var toggle = document.getElementById('theme-toggle');
