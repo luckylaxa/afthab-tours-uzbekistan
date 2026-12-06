@@ -18,7 +18,7 @@ favicon-32.png
 ## Photos
 
 - The hero is plain text in the site font (Geist) with a sunset photo of the Gur-e-Amir Mausoleum in Samarkand below it (Nicky Onthemove, Unsplash) (images/hero-*), nothing written over the photo. The poster crop is used only for the WhatsApp link preview.
-- The swipe gallery (images/gallery/) uses Unsplash photos of couples, families, friends and kids in Uzbekistan. They are inspiration photos, not past trip guests, and the page says so under the gallery. Credits are in the footer.
+- The swipe gallery (images/gallery/) shows places only, no people: Registan at golden hour and at night, Gur-e-Amir, Bibi-Khanym, Tashkent after dark and Amirsoy. Unsplash photos, credits in the footer.
 - Registan Square, Amir Timur Square, Charvak Reservoir and the food spread: from the Afthab Harish Tours itinerary PDF.
 - Shah-i-Zinda (Dave Meckler), Chorsu Bazaar spices (Zuyet Awarmatik), plov (Otabek Xatipov) and bread (Dasha Novikova): Unsplash, free to use. Credits are in the page footer.
 
