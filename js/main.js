@@ -83,7 +83,7 @@
   var roadBus = document.querySelector('.road-bus');
   var stops = document.querySelectorAll('.stop');
   var items = timeline ? timeline.querySelectorAll('.day, .stopcard') : [];
-  var hzOn = false, hzMax = 0, hzRate = 0.85, centers = [], dayC = [], scImgs = [];
+  var hzOn = false, hzMax = 0, hzRate = 0.85, centers = [], dayC = [], scImgs = [], startX = 0;
 
   var glance = document.getElementById('glance');
   var quick = false, lastW = 0, lastH = 0;
@@ -118,6 +118,10 @@
       if (im) scImgs.push([j, im]);
     }
     hzMax = centers[centers.length - 1] - centers[0];
+    /* The first card starts flush with the page container, then later cards glide to the centre */
+    var head = sec.querySelector('.section-head') || sec.querySelector('.wrap');
+    var hl = head ? head.getBoundingClientRect().left + parseFloat(getComputedStyle(head).paddingLeft || 0) : 0;
+    startX = Math.min(hl + items[0].offsetWidth / 2, window.innerWidth / 2);
     hz.style.height = (window.innerHeight + hzMax * hzRate) + 'px';
     hzOn = true;
   }
@@ -170,7 +174,9 @@
       var hp = clamp(-hz.getBoundingClientRect().top / (hzMax * hzRate), 0, 1);
       var t = centers[0] + hp * hzMax;
       var vw = window.innerWidth;
-      timeline.style.transform = 'translate3d(' + (vw / 2 - t).toFixed(1) + 'px,0,0)';
+      var ramp = centers.length > 1 ? centers[1] - centers[0] : 1;
+      var fx = startX + (vw / 2 - startX) * clamp((t - centers[0]) / ramp, 0, 1);
+      timeline.style.transform = 'translate3d(' + (fx - t).toFixed(1) + 'px,0,0)';
       var best = 0;
       for (var k = 1; k < centers.length; k++) if (Math.abs(centers[k] - t) < Math.abs(centers[best] - t)) best = k;
       for (var q = 0; q < items.length; q++) items[q].classList.toggle('is-active', q === best);

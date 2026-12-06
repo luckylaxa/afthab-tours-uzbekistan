@@ -42,7 +42,7 @@ The page has `<meta name="robots" content="noindex, nofollow">` so it stays out 
 
 ## Updating CSS or JS
 
-Hostinger tells browsers to cache files for 7 days. After any change to `css/style.css` or `js/main.js`, bump the `?v=` number on both links in `index.html` so phones load the new files.
+Hostinger tells browsers to cache files for 7 days. After any change to `css/style.css`, `js/main.js` or an image, bump the `?v=` number in `index.html` (the CSS, JS and every `images/` link carry it) so phones load the new files.
 
 ## Itinerary bus
 
