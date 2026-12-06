@@ -122,6 +122,9 @@
     var head = sec.querySelector('.section-head') || sec.querySelector('.wrap');
     var hl = head ? head.getBoundingClientRect().left + parseFloat(getComputedStyle(head).paddingLeft || 0) : 0;
     startX = Math.min(hl + items[0].offsetWidth / 2, window.innerWidth / 2);
+    /* On phones and tablets the in-tour Quick view button lines up with the container's left edge */
+    var qb = sec.querySelector('.hz-quick');
+    if (qb) { if (window.innerWidth < 1100) { qb.style.left = Math.round(hl) + 'px'; qb.style.right = 'auto'; } else { qb.style.left = ''; qb.style.right = ''; } }
     hz.style.height = (window.innerHeight + hzMax * hzRate) + 'px';
     hzOn = true;
   }
@@ -140,6 +143,16 @@
   document.querySelectorAll('[data-view]').forEach(function (b) {
     b.addEventListener('click', function () { setView(b.getAttribute('data-view'), b.classList.contains('hz-quick')); });
   });
+  /* Hide the in-tour Quick view button while the main view switch is on screen, so it never shows twice */
+  var vsw = document.querySelector('.view-switch'), qbtn = document.querySelector('.hz-quick');
+  if (vsw && qbtn && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var show = !en[0].isIntersecting;
+      qbtn.classList.toggle('is-hidden', !show);
+      qbtn.tabIndex = show ? 0 : -1;
+      if (show) qbtn.removeAttribute('aria-hidden'); else qbtn.setAttribute('aria-hidden', 'true');
+    }).observe(vsw);
+  }
   try { if (localStorage.getItem('itinView') === 'quick') { quick = true; if (hz) hz.hidden = true; if (glance) glance.hidden = false;
     document.querySelectorAll('.vs-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === 'quick')); }); } } catch (e) {}
 

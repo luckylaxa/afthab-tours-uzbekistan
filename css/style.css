@@ -920,6 +920,9 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
   border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font: 600 16px/1 var(--sans);
 }
 #itinerary.hz-on .hz-quick:hover { border-color: var(--yellow); }
+#itinerary.hz-on .hz-quick { transition: opacity .25s ease, transform .25s ease, border-color .2s; }
+#itinerary.hz-on .hz-quick.is-hidden { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #itinerary.hz-on .hz-quick { transition: none; } }
 .hz-quick svg { width: 18px; height: 18px; color: var(--accent-fg); }
 
 .glance-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
