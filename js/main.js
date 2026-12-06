@@ -85,19 +85,30 @@
   var items = timeline ? timeline.querySelectorAll('.day, .stopcard') : [];
   var hzOn = false, hzMax = 0, hzRate = 0.85, centers = [], dayC = [], scImgs = [];
 
-  /* Pin the itinerary and slide the days and their places sideways, only when every day fits the screen */
+  var glance = document.getElementById('glance');
+  var quick = false, lastW = 0, lastH = 0;
+
+  /* Pin the itinerary and slide the days and their places sideways, on phones and desktops,
+     only when every day fits the screen (a day may drop to a slim photo strip to fit) */
+  function overflows(d) { return d.scrollHeight > d.clientHeight + 2; }
   function setupHz() {
     if (!sec || !hz || days.length < 2) return;
     sec.classList.remove('hz-on');
     hz.style.height = '';
     timeline.style.transform = '';
+    for (var a = 0; a < days.length; a++) days[a].classList.remove('compact');
     hzOn = false;
-    if (reduce || window.innerWidth < 1100 || window.innerHeight < 620) return;
+    lastW = window.innerWidth; lastH = window.innerHeight;
+    if (quick || reduce || window.innerWidth < 320 || window.innerHeight < 560) return;
     sec.classList.add('hz-on');
     for (var i = 0; i < days.length; i++) {
       days[i].classList.add('in');
-      if (days[i].scrollHeight > days[i].clientHeight + 2) { sec.classList.remove('hz-on'); return; }
+      if (overflows(days[i])) {
+        days[i].classList.add('compact');
+        if (overflows(days[i])) { sec.classList.remove('hz-on'); for (var b = 0; b < days.length; b++) days[b].classList.remove('compact'); return; }
+      }
     }
+    items = Array.prototype.filter.call(timeline.querySelectorAll('.day, .stopcard'), function (el) { return el.offsetWidth > 0; });
     centers = []; dayC = []; scImgs = [];
     for (var j = 0; j < items.length; j++) {
       var c = items[j].offsetLeft + items[j].offsetWidth / 2;
@@ -110,6 +121,23 @@
     hz.style.height = (window.innerHeight + hzMax * hzRate) + 'px';
     hzOn = true;
   }
+
+  /* Scroll tour or quick view of all five days; the choice is remembered on this device only */
+  function setView(v, jump) {
+    quick = v === 'quick';
+    if (hz) hz.hidden = quick;
+    if (glance) glance.hidden = !quick;
+    document.querySelectorAll('.vs-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v)); });
+    try { localStorage.setItem('itinView', v); } catch (e) {}
+    setupHz(); requestTick();
+    var sw = document.querySelector('.view-switch');
+    if (jump && sw) window.scrollTo({ top: sw.getBoundingClientRect().top + window.scrollY - 96, behavior: 'instant' });
+  }
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-view'), b.classList.contains('hz-quick')); });
+  });
+  try { if (localStorage.getItem('itinView') === 'quick') { quick = true; if (hz) hz.hidden = true; if (glance) glance.hidden = false;
+    document.querySelectorAll('.vs-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === 'quick')); }); } } catch (e) {}
 
   var ticking = false;
 
@@ -184,7 +212,11 @@
   var resizeTimer;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { setupHz(); requestTick(); }, 150);
+    resizeTimer = setTimeout(function () {
+      /* Phone browsers resize slightly when the address bar shows or hides: ignore that */
+      if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 160) return;
+      setupHz(); requestTick();
+    }, 150);
   });
   setupHz();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setupHz(); requestTick(); });

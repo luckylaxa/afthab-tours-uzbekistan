@@ -728,6 +728,11 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
   color: var(--chip-yes-fg); background: var(--chip-yes-bg);
 }
 .sc-badge svg { width: 18px; height: 18px; flex: none; }
+#itinerary.hz-on .stopcard.daywrap { display: none; }
+.dw-icon { width: 64px; height: 64px; color: var(--muted); opacity: 0.6; }
+.daywrap .sc-body { gap: 14px; }
+.dw-opt { display: grid; gap: 8px; }
+.dw-opt .chips { margin: 0; }
 
 @media (max-height: 860px) {
   #itinerary.hz-on .hz-pin { padding-top: 76px; gap: 12px; }
@@ -738,6 +743,51 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
   .sc-body { gap: 8px; padding: 18px 22px 22px; }
 }
 #itinerary.hz-on .road { display: block; position: relative; flex: none; width: min(1180px, 84vw); height: 84px; margin: 0 auto; }
+
+/* Phones and tablets: the same sideways tour, with stacked day cards */
+@media (max-width: 1099px) {
+  #itinerary.hz-on .hz-pin { padding: 66px 0 10px; gap: 8px; }
+  #itinerary.hz-on .timeline { --card: min(86vw, 560px); --pc: min(78vw, 440px); gap: 14px; }
+  #itinerary.hz-on .day.has-media { display: flex; flex-direction: column; }
+  #itinerary.hz-on .day.has-media .day-media {
+    flex: 1 1 auto; height: auto; min-height: 72px; aspect-ratio: auto;
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  }
+  #itinerary.hz-on .day.has-media .day-media img { position: absolute; inset: 0; }
+  #itinerary.hz-on .day.has-media .day-body { flex: none; }
+  /* On phones the hotel and optional extras move to an end-of-day card after the places */
+  #itinerary.hz-on .stopcard.daywrap { display: flex; }
+  #itinerary.hz-on .day .pill-row.stay, #itinerary.hz-on .day.has-media .day-details {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  #itinerary.hz-on .day.compact .day-media { display: none; }
+  #itinerary.hz-on .day.has-media .day-body { grid-template-columns: 1fr; gap: 14px; padding: 18px 18px 20px; }
+  #itinerary.hz-on .day.has-media .day-details { padding-left: 0; border-left: 0; row-gap: 14px; }
+  #itinerary.hz-on .day-intro { gap: 12px; }
+  #itinerary.hz-on .pill-row { padding: 10px 12px; }
+  #itinerary.hz-on .day-end { flex-basis: var(--card); width: var(--card); }
+  #itinerary.hz-on .day-end .day-body { padding: 22px; }
+  #itinerary.hz-on .road { width: 78vw; }
+  #itinerary.hz-on .hz-quick { top: 6px; right: 16px; }
+  .sc-body { padding: 16px 18px 20px; }
+  .sc-name { font-size: 24px; }
+}
+@media (max-width: 599px) {
+  /* Small screens: a smaller bus, and day numbers only on the road */
+  #itinerary.hz-on .road { height: 60px; }
+  #itinerary.hz-on .road-line { top: 22px; }
+  #itinerary.hz-on .stop { top: 40px; font-size: 0; }
+  #itinerary.hz-on .stop b { font-size: 13px; }
+  #itinerary.hz-on .stop:first-child, #itinerary.hz-on .stop:last-child { transform: translateX(-50%); justify-items: center; }
+  #itinerary.hz-on .stop:first-child::before, #itinerary.hz-on .stop:last-child::before { left: 50%; }
+  #itinerary.hz-on .road-bus { top: -7px; width: 76px; height: 36px; transform: translateX(calc(var(--bx, 0px) - 38px)); }
+  #itinerary.hz-on .road-bus svg { width: 76px; height: 36px; }
+}
+@media (max-width: 959px) {
+  /* Leave room for the WhatsApp bar at the bottom of the screen */
+  #itinerary.hz-on .hz-pin { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
 .road-line {
   position: absolute; left: 0; right: 0; top: 34px; height: 8px; border-radius: 8px;
   background: var(--bg-3); border: 1px solid var(--line); overflow: hidden;
@@ -835,7 +885,64 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
   .sc-media img { transform: none; }
 }
 
+/* Itinerary view switch: scroll tour or quick view of all five days */
+.view-switch {
+  display: inline-flex; gap: 4px; padding: 4px; justify-self: start;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2);
+  scroll-margin-top: 96px;
+}
+.vs-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 22px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+  font: 600 16px/1 var(--sans); cursor: pointer; transition: background .2s, color .2s;
+}
+.vs-btn svg { width: 18px; height: 18px; flex: none; }
+.vs-btn:hover { color: var(--text); }
+.vs-btn[aria-pressed="true"] { background: var(--yellow); color: var(--ink); }
+.vs-btn:focus-visible, .hz-quick:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.hz[hidden], .glance[hidden] { display: none !important; }
+
+.hz-quick { display: none; }
+#itinerary.hz-on .hz-pin { position: sticky; }
+#itinerary.hz-on .hz-quick {
+  display: inline-flex; align-items: center; gap: 8px; position: absolute; top: 16px; right: 40px; z-index: 3;
+  min-height: 52px; padding: 0 20px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font: 600 16px/1 var(--sans);
+}
+#itinerary.hz-on .hz-quick:hover { border-color: var(--yellow); }
+.hz-quick svg { width: 18px; height: 18px; color: var(--accent-fg); }
+
+.glance-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+.g-day {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.g-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+.g-date { font: 600 13px var(--mono); text-transform: uppercase; background: var(--yellow); color: var(--ink); padding: 4px 8px; border-radius: 6px; }
+.g-num { font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--accent-fg); }
+.g-title { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0; }
+.g-places { list-style: none; margin: 0; padding: 0; counter-reset: g; border-top: 1px solid var(--line); }
+.g-places li {
+  display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.35;
+  border-bottom: 1px solid var(--line); counter-increment: g;
+}
+.g-places li::before { content: counter(g, decimal-leading-zero); font: 500 13px var(--mono); color: var(--muted); min-width: 20px; }
+.g-tk { width: 17px; height: 17px; flex: none; margin-left: auto; align-self: center; color: var(--accent-fg); }
+.g-pill { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 16px; line-height: 1.4; color: var(--text); }
+.g-pill svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-fg); }
+.g-day:last-child { background: var(--yellow); border-color: transparent; color: var(--ink); }
+.g-day:last-child .g-num, .g-day:last-child .g-title, .g-day:last-child .g-pill, .g-day:last-child .g-pill svg { color: var(--ink); }
+.g-day:last-child .g-date { background: var(--ink); color: var(--yellow); }
+.glance-key { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.glance-key svg { width: 17px; height: 17px; color: var(--accent-fg); }
+@media (min-width: 700px) { .glance-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) {
+  .glance-grid { grid-template-columns: repeat(5, 1fr); }
+  .g-day { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .vs-btn { transition: none; } }
+
 @media print {
-  .sticky, .skip, .nav, .progress, .marquee, .ring { display: none; }
+  .sticky, .skip, .nav, .progress, .marquee, .ring, .view-switch, .hz-quick { display: none; }
   body { background: #fff; color: #000; padding-bottom: 0; }
 }

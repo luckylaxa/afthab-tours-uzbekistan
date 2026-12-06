@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=202612061122">
-<script src="js/main.js?v=202612061122" defer></script>
+<link rel="stylesheet" href="css/style.css?v=202612061203">
+<script src="js/main.js?v=202612061203" defer></script>
 </head>
 <body>
 
@@ -53,6 +53,7 @@
     <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
     <symbol id="i-headset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
@@ -210,10 +211,15 @@
         <p class="label" data-reveal>Day by day</p>
         <h2 id="it-title" data-split>Your five days in Uzbekistan.</h2>
         <p class="lead" data-reveal>Private transport and an English-speaking guide throughout.</p>
+        <div class="view-switch" role="group" aria-label="How to view the itinerary" data-reveal>
+          <button type="button" class="vs-btn" data-view="tour" aria-pressed="true"><svg aria-hidden="true"><use href="#i-bus"/></svg>Scroll tour</button>
+          <button type="button" class="vs-btn" data-view="quick" aria-pressed="false"><svg aria-hidden="true"><use href="#i-grid"/></svg>Quick view</button>
+        </div>
       </div>
     </div>
     <div class="hz">
       <div class="hz-pin">
+        <button type="button" class="hz-quick" data-view="quick">Quick view<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <div class="wrap hz-wrap">
       <div class="timeline">
         <span class="timeline-fill" aria-hidden="true"></span>
@@ -270,22 +276,22 @@
                 <p class="sc-name">Monument of Courage</p>
               </div>
         </div>
-        <div class="stopcard no-photo" aria-hidden="true">
-              <div class="sc-art"><span class="sc-big">03</span><span class="sc-city">Tashkent</span></div>
+        <div class="stopcard" aria-hidden="true">
+              <div class="sc-media"><picture><source type="image/webp" srcset="images/stops/shastri-memorial.webp"><img src="images/stops/shastri-memorial.jpg" width="720" height="900" loading="lazy" decoding="async" alt=""></picture></div>
               <div class="sc-body">
                 <span class="sc-num">Day 01 · Stop 03 of 06</span>
                 <p class="sc-name">Lal Bahadur Shastri Memorial</p>
               </div>
         </div>
-        <div class="stopcard no-photo" aria-hidden="true">
-              <div class="sc-art"><span class="sc-big">04</span><span class="sc-city">Tashkent</span></div>
+        <div class="stopcard" aria-hidden="true">
+              <div class="sc-media"><picture><source type="image/webp" srcset="images/stops/city-park.webp"><img src="images/stops/city-park.jpg" width="720" height="900" loading="lazy" decoding="async" alt=""></picture></div>
               <div class="sc-body">
                 <span class="sc-num">Day 01 · Stop 04 of 06</span>
                 <p class="sc-name">Tashkent City Park</p>
               </div>
         </div>
-        <div class="stopcard no-photo" aria-hidden="true">
-              <div class="sc-art"><span class="sc-big">05</span><span class="sc-city">Tashkent</span></div>
+        <div class="stopcard" aria-hidden="true">
+              <div class="sc-media"><picture><source type="image/webp" srcset="images/stops/amir-timur-museum.webp"><img src="images/stops/amir-timur-museum.jpg" width="720" height="900" loading="lazy" decoding="async" alt=""></picture></div>
               <div class="sc-body">
                 <span class="sc-num">Day 01 · Stop 05 of 06</span>
                 <p class="sc-name">Amir Timur Museum</p>
@@ -297,6 +303,14 @@
               <div class="sc-body">
                 <span class="sc-num">Day 01 · Stop 06 of 06</span>
                 <p class="sc-name">Amir Timur Square</p>
+              </div>
+        </div>
+
+        <div class="stopcard daywrap" aria-hidden="true">
+              <div class="sc-art"><svg class="dw-icon"><use href="#i-moon"/></svg></div>
+              <div class="sc-body">
+                <span class="sc-num">Day 01 · End of day</span>
+                <div class="pill-row stay"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Tashkent</span></div>
               </div>
         </div>
 
@@ -356,6 +370,15 @@
               <div class="sc-body">
                 <span class="sc-num">Day 02 · Stop 03 of 03</span>
                 <p class="sc-name">Charvak Reservoir</p>
+              </div>
+        </div>
+
+        <div class="stopcard daywrap" aria-hidden="true">
+              <div class="sc-art"><svg class="dw-icon"><use href="#i-moon"/></svg></div>
+              <div class="sc-body">
+                <span class="sc-num">Day 02 · End of day</span>
+                <div class="pill-row stay"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Tashkent</span></div>
+                <div class="dw-opt"><p class="label">Optional activities</p> <ul class="chips opt"> <li>Cable Car Ride</li><li>Quad Bike</li><li>Buggy Ride</li><li>Horse Riding</li> <li>Ski Rental (seasonal)</li><li>Snow Tubing (seasonal)</li><li>Snowmobile (seasonal)</li> </ul> <p class="note">Optional activities are not part of the package price.</p></div>
               </div>
         </div>
 
@@ -437,15 +460,15 @@
                 <span class="sc-badge"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Entrance included</span>
               </div>
         </div>
-        <div class="stopcard no-photo" aria-hidden="true">
-              <div class="sc-art"><span class="sc-big">05</span><span class="sc-city">Samarkand</span></div>
+        <div class="stopcard" aria-hidden="true">
+              <div class="sc-media"><picture><source type="image/webp" srcset="images/stops/hazrat-khizr.webp"><img src="images/stops/hazrat-khizr.jpg" width="720" height="900" loading="lazy" decoding="async" alt=""></picture></div>
               <div class="sc-body">
                 <span class="sc-num">Day 03 · Stop 05 of 07</span>
                 <p class="sc-name">Hazrat Khizr Mosque</p>
               </div>
         </div>
-        <div class="stopcard no-photo" aria-hidden="true">
-              <div class="sc-art"><span class="sc-big">06</span><span class="sc-city">Samarkand</span></div>
+        <div class="stopcard" aria-hidden="true">
+              <div class="sc-media"><picture><source type="image/webp" srcset="images/stops/siyob-bazaar.webp"><img src="images/stops/siyob-bazaar.jpg" width="720" height="900" loading="lazy" decoding="async" alt=""></picture></div>
               <div class="sc-body">
                 <span class="sc-num">Day 03 · Stop 06 of 07</span>
                 <p class="sc-name">Siyob Bazaar</p>
@@ -457,6 +480,15 @@
                 <span class="sc-num">Day 03 · Stop 07 of 07</span>
                 <p class="sc-name">Konigil Tourist Village</p>
                 <span class="sc-badge"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Entrance included</span>
+              </div>
+        </div>
+
+        <div class="stopcard daywrap" aria-hidden="true">
+              <div class="sc-art"><svg class="dw-icon"><use href="#i-moon"/></svg></div>
+              <div class="sc-body">
+                <span class="sc-num">Day 03 · End of day</span>
+                <div class="pill-row stay"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Samarkand</span></div>
+                <div class="dw-opt"><p class="label">Optional activities</p> <ul class="chips opt"> <li>Ulugh Beg Observatory</li><li>Traditional Costume Photography</li><li>Silk Paper Workshop</li><li>Evening Registan Light Show</li> </ul> <p class="note">Optional activities are not part of the package price.</p></div>
               </div>
         </div>
 
@@ -501,8 +533,8 @@
           </div>
         </article>
 
-        <div class="stopcard no-photo" aria-hidden="true">
-              <div class="sc-art"><span class="sc-big">01</span><span class="sc-city">Tashkent</span></div>
+        <div class="stopcard" aria-hidden="true">
+              <div class="sc-media"><picture><source type="image/webp" srcset="images/stops/hazrati-imam.webp"><img src="images/stops/hazrati-imam.jpg" width="720" height="900" loading="lazy" decoding="async" alt=""></picture></div>
               <div class="sc-body">
                 <span class="sc-num">Day 04 · Stop 01 of 06</span>
                 <p class="sc-name">Khast Imam Complex</p>
@@ -546,6 +578,15 @@
               </div>
         </div>
 
+        <div class="stopcard daywrap" aria-hidden="true">
+              <div class="sc-art"><svg class="dw-icon"><use href="#i-moon"/></svg></div>
+              <div class="sc-body">
+                <span class="sc-num">Day 04 · End of day</span>
+                <div class="pill-row stay"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Tashkent</span></div>
+                <div class="dw-opt"><p class="label">Optional activities</p> <ul class="chips opt"><li>Tashkent Metro Tour</li><li>TV Tower Observation Deck</li><li>Islamic Civilization Center</li></ul> <p class="note">Optional activities are not part of the package price.</p></div>
+              </div>
+        </div>
+
         <article class="day day-end" data-reveal aria-labelledby="d5">
           <div class="day-body">
             <div class="day-head">
@@ -571,6 +612,68 @@
           <span class="road-bus"><svg viewBox="0 0 120 56" width="120" height="56"><use href="#bus"/></svg></span>
         </div>
       </div>
+    </div>
+    <div class="wrap glance" id="glance" hidden>
+      <ol class="glance-grid">
+        <li class="g-day">
+          <p class="g-top"><span class="g-date">10 Mar</span><span class="g-num">Day 01 · Tashkent</span></p>
+          <h3 class="g-title">Arrival in Tashkent and city tour</h3>
+          <p class="g-pill"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Air Arabia G9 273: Sharjah 07:50, lands Tashkent 12:50</span></p>
+          <ol class="g-places">
+            <li>Independence Square</li>
+            <li>Monument of Courage</li>
+            <li>Lal Bahadur Shastri Memorial</li>
+            <li>Tashkent City Park</li>
+            <li>Amir Timur Museum<svg class="g-tk" role="img" aria-label="entrance included"><use href="#i-ticket"/></svg></li>
+            <li>Amir Timur Square</li>
+          </ol>
+          <p class="g-pill"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Tashkent</span></p>
+        </li>
+        <li class="g-day">
+          <p class="g-top"><span class="g-date">11 Mar</span><span class="g-num">Day 02 · Amirsoy and Charvak</span></p>
+          <h3 class="g-title">Amirsoy Mountain and Charvak Lake tour</h3>
+          <ol class="g-places">
+            <li>Amirsoy Mountain Resort</li>
+            <li>Chimgan Mountains</li>
+            <li>Charvak Reservoir</li>
+          </ol>
+          <p class="g-pill"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Tashkent</span></p>
+        </li>
+        <li class="g-day">
+          <p class="g-top"><span class="g-date">12 Mar</span><span class="g-num">Day 03 · Samarkand</span></p>
+          <h3 class="g-title">Samarkand full day tour</h3>
+          <p class="g-pill"><svg aria-hidden="true"><use href="#i-train"/></svg><span>Tashkent to Samarkand on the Afrosiyob High-Speed Train</span></p>
+          <ol class="g-places">
+            <li>Registan Square<svg class="g-tk" role="img" aria-label="entrance included"><use href="#i-ticket"/></svg></li>
+            <li>Bibi-Khanym Mosque<svg class="g-tk" role="img" aria-label="entrance included"><use href="#i-ticket"/></svg></li>
+            <li>Shah-i-Zinda Necropolis<svg class="g-tk" role="img" aria-label="entrance included"><use href="#i-ticket"/></svg></li>
+            <li>Gur-e-Amir Mausoleum<svg class="g-tk" role="img" aria-label="entrance included"><use href="#i-ticket"/></svg></li>
+            <li>Hazrat Khizr Mosque</li>
+            <li>Siyob Bazaar</li>
+            <li>Konigil Tourist Village<svg class="g-tk" role="img" aria-label="entrance included"><use href="#i-ticket"/></svg></li>
+          </ol>
+          <p class="g-pill"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Samarkand</span></p>
+        </li>
+        <li class="g-day">
+          <p class="g-top"><span class="g-date">13 Mar</span><span class="g-num">Day 04 · Tashkent</span></p>
+          <h3 class="g-title">Tashkent city tour</h3>
+          <ol class="g-places">
+            <li>Khast Imam Complex<svg class="g-tk" role="img" aria-label="entrance included"><use href="#i-ticket"/></svg></li>
+            <li>Minor Mosque</li>
+            <li>Besh Qozon Plov Centre</li>
+            <li>Chorsu Bazaar</li>
+            <li>Magic City Park</li>
+            <li>Tashkent TV Tower</li>
+          </ol>
+          <p class="g-pill"><svg aria-hidden="true"><use href="#i-bed"/></svg><span>Overnight: Hotel Elements, Tashkent</span></p>
+        </li>
+        <li class="g-day">
+          <p class="g-top"><span class="g-date">14 Mar</span><span class="g-num">Day 05 · Tashkent to Sharjah</span></p>
+          <h3 class="g-title">Departure</h3>
+          <p class="g-pill"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Air Arabia G9 271: Tashkent 03:50, lands Sharjah 07:25</span></p>
+        </li>
+      </ol>
+      <p class="glance-key"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Entrance included</p>
     </div>
   </section>
 
@@ -807,7 +910,7 @@
     <p>In collaboration: KVGCE SEA UAE and Afthab Harish Tours</p>
     <details class="credits">
       <summary>Photo credits</summary>
-      <p>Photos: Afthab Harish Tours itinerary, and Unsplash photographers <a href="https://unsplash.com/@phosphorvs" target="_blank" rel="noopener">Dave Meckler</a>, <a href="https://unsplash.com/@zuyetawarmatik" target="_blank" rel="noopener">Zuyet Awarmatik</a>, <a href="https://unsplash.com/@arrogant_7007" target="_blank" rel="noopener">Otabek Xatipov</a> and <a href="https://unsplash.com/@dashanovasha" target="_blank" rel="noopener">Dasha Novikova</a>, <a href="https://unsplash.com/@nicky_r29" target="_blank" rel="noopener">Nicky Onthemove</a>, <a href="https://unsplash.com/@alessionord" target="_blank" rel="noopener">Alessio Roversi</a>, <a href="https://unsplash.com/@hdbernd" target="_blank" rel="noopener">Bernd Dittrich</a>, <a href="https://unsplash.com/@farrukhabzalov" target="_blank" rel="noopener">Farrukh Abzalov</a>, <a href="https://unsplash.com/@nodirkh" target="_blank" rel="noopener">Nodir Khalilov</a>, <a href="https://unsplash.com/@traveleroohlala" target="_blank" rel="noopener">Meg von Haartman</a>, <a href="https://unsplash.com/@bektemir" target="_blank" rel="noopener">Bektemir Miruktamov</a>, <a href="https://unsplash.com/@lefterisk" target="_blank" rel="noopener">Lefteris Kallergis</a>, <a href="https://unsplash.com/@shakhadjabbaroff" target="_blank" rel="noopener">Shakha Djabbaroff</a>, <a href="https://unsplash.com/@sergiofranklin" target="_blank" rel="noopener">Sergio Franklin</a>, <a href="https://unsplash.com/@sultanikromov" target="_blank" rel="noopener">Sultonbek Ikromov</a>, <a href="https://unsplash.com/@astraliu123" target="_blank" rel="noopener">Astra Liu</a>, <a href="https://unsplash.com/@eleniafiontzi" target="_blank" rel="noopener">Eleni Afiontzi</a>, <a href="https://unsplash.com/@andraes_arteaga" target="_blank" rel="noopener">Andraes Arteaga</a>, <a href="https://unsplash.com/@ilpadre" target="_blank" rel="noopener">ilpadre</a>, <a href="https://unsplash.com/@alevtakil" target="_blank" rel="noopener">Alev Takil</a>, <a href="https://unsplash.com/@samigov96" target="_blank" rel="noopener">Sarvar Samigov</a>, <a href="https://unsplash.com/@xusenru" target="_blank" rel="noopener">Khusen Rustamov</a>, <a href="https://unsplash.com/@fardevio" target="_blank" rel="noopener">Far Chinberdiev</a>, <a href="https://unsplash.com/@rfniza" target="_blank" rel="noopener">Nizar F</a> and <a href="https://unsplash.com/@spencer_hawken" target="_blank" rel="noopener">Spencer Hawken</a>.</p>
+      <p>Photos: Afthab Harish Tours itinerary, and Unsplash photographers <a href="https://unsplash.com/@phosphorvs" target="_blank" rel="noopener">Dave Meckler</a>, <a href="https://unsplash.com/@zuyetawarmatik" target="_blank" rel="noopener">Zuyet Awarmatik</a>, <a href="https://unsplash.com/@arrogant_7007" target="_blank" rel="noopener">Otabek Xatipov</a> and <a href="https://unsplash.com/@dashanovasha" target="_blank" rel="noopener">Dasha Novikova</a>, <a href="https://unsplash.com/@nicky_r29" target="_blank" rel="noopener">Nicky Onthemove</a>, <a href="https://unsplash.com/@alessionord" target="_blank" rel="noopener">Alessio Roversi</a>, <a href="https://unsplash.com/@hdbernd" target="_blank" rel="noopener">Bernd Dittrich</a>, <a href="https://unsplash.com/@farrukhabzalov" target="_blank" rel="noopener">Farrukh Abzalov</a>, <a href="https://unsplash.com/@nodirkh" target="_blank" rel="noopener">Nodir Khalilov</a>, <a href="https://unsplash.com/@traveleroohlala" target="_blank" rel="noopener">Meg von Haartman</a>, <a href="https://unsplash.com/@bektemir" target="_blank" rel="noopener">Bektemir Miruktamov</a>, <a href="https://unsplash.com/@lefterisk" target="_blank" rel="noopener">Lefteris Kallergis</a>, <a href="https://unsplash.com/@shakhadjabbaroff" target="_blank" rel="noopener">Shakha Djabbaroff</a>, <a href="https://unsplash.com/@sergiofranklin" target="_blank" rel="noopener">Sergio Franklin</a>, <a href="https://unsplash.com/@sultanikromov" target="_blank" rel="noopener">Sultonbek Ikromov</a>, <a href="https://unsplash.com/@astraliu123" target="_blank" rel="noopener">Astra Liu</a>, <a href="https://unsplash.com/@eleniafiontzi" target="_blank" rel="noopener">Eleni Afiontzi</a>, <a href="https://unsplash.com/@andraes_arteaga" target="_blank" rel="noopener">Andraes Arteaga</a>, <a href="https://unsplash.com/@ilpadre" target="_blank" rel="noopener">ilpadre</a>, <a href="https://unsplash.com/@alevtakil" target="_blank" rel="noopener">Alev Takil</a>, <a href="https://unsplash.com/@samigov96" target="_blank" rel="noopener">Sarvar Samigov</a>, <a href="https://unsplash.com/@xusenru" target="_blank" rel="noopener">Khusen Rustamov</a>, <a href="https://unsplash.com/@fardevio" target="_blank" rel="noopener">Far Chinberdiev</a>, <a href="https://unsplash.com/@rfniza" target="_blank" rel="noopener">Nizar F</a> and <a href="https://unsplash.com/@spencer_hawken" target="_blank" rel="noopener">Spencer Hawken</a>. Wikimedia Commons photos by <a href="https://commons.wikimedia.org/wiki/File:Bust_of_Bahadur_Shastri_(Tashkent).jpg" target="_blank" rel="noopener">Panpanchik</a>, <a href="https://commons.wikimedia.org/wiki/File:Tashkent_City_Park_2019.jpg" target="_blank" rel="noopener">Mysportedit</a>, <a href="https://commons.wikimedia.org/wiki/File:Temuriylar_tarixiy_muzeyi_binosi_01.jpg" target="_blank" rel="noopener">Humoyun Mehridinov</a>, <a href="https://commons.wikimedia.org/wiki/File:Hazrati_Hizr_Mosque_in_Samarkand_(August_2018).jpg" target="_blank" rel="noopener">Akhemen</a>, <a href="https://commons.wikimedia.org/wiki/File:Siyab_bazaar_gate_01.jpg" target="_blank" rel="noopener">Jamshid Nurkulov</a> and <a href="https://commons.wikimedia.org/wiki/File:Hazrat_Imam_01.jpg" target="_blank" rel="noopener">LBM1948</a>, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> and cropped.</p>
     </details>
   </div>
 </footer>
