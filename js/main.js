@@ -101,12 +101,13 @@
     lastW = window.innerWidth; lastH = window.innerHeight;
     if (quick || reduce || window.innerWidth < 320 || window.innerHeight < 560) return;
     sec.classList.add('hz-on');
-    for (var i = 0; i < days.length; i++) {
-      days[i].classList.add('in');
-      if (overflows(days[i])) {
-        days[i].classList.add('compact');
-        if (overflows(days[i])) { sec.classList.remove('hz-on'); for (var b = 0; b < days.length; b++) days[b].classList.remove('compact'); return; }
-      }
+    /* Read every day first, then write, so the browser lays the page out twice at most */
+    var tight = [], i;
+    for (i = 0; i < days.length; i++) days[i].classList.add('in');
+    for (i = 0; i < days.length; i++) if (overflows(days[i])) tight.push(days[i]);
+    for (i = 0; i < tight.length; i++) tight[i].classList.add('compact');
+    for (i = 0; i < tight.length; i++) {
+      if (overflows(tight[i])) { sec.classList.remove('hz-on'); for (var b = 0; b < days.length; b++) days[b].classList.remove('compact'); return; }
     }
     items = Array.prototype.filter.call(timeline.querySelectorAll('.day, .stopcard'), function (el) { return el.offsetWidth > 0; });
     centers = []; dayC = []; scImgs = [];
@@ -183,6 +184,8 @@
       poster.style.setProperty('--tilt', ((1 - p) * 10).toFixed(2) + 'deg');
       poster.style.setProperty('--scale', (0.94 + p * 0.06).toFixed(3));
     }
+    /* Nothing below touches the itinerary until it is set up, so it is never laid out early */
+    if (!hzReady) return;
     if (hzOn) {
       var hp = clamp(-hz.getBoundingClientRect().top / (hzMax * hzRate), 0, 1);
       var t = centers[0] + hp * hzMax;
@@ -233,25 +236,52 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       /* Phone browsers resize slightly when the address bar shows or hides: ignore that */
-      if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 160) return;
+      if (!hzReady || (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 160)) return;
       setupHz(); requestTick();
     }, 150);
   });
-  setupHz();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setupHz(); requestTick(); });
-  window.addEventListener('load', function () { setupHz(); requestTick(); });
-  onScroll();
+  /* Measure the tour once, as it nears the screen and after the fonts are in (they change text widths),
+     so the page does none of this work while it first loads */
+  var hzReady = false;
+  function initHz() {
+    if (hzReady) return; hzReady = true;
+    if (!sec) return;
+    /* If the tour is already above the screen (a jump to a later section), keep the view still while it changes height */
+    var root = document.documentElement, next = sec.nextElementSibling;
+    var above = sec.getBoundingClientRect().bottom < 0, y0 = next ? next.getBoundingClientRect().top : 0;
+    root.style.overflowAnchor = 'none';
+    sec.classList.add('hz-ready');
+    setupHz();
+    if (above && next) {
+      var d = next.getBoundingClientRect().top - y0;
+      if (Math.abs(d) > 1) window.scrollTo({ top: window.scrollY + d, behavior: 'instant' });
+    }
+    root.style.overflowAnchor = '';
+    requestTick();
+  }
+  function whenFonts(fn) { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn); else fn(); }
+  if (sec && hasIO) {
+    var hio = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { hio.disconnect(); whenFonts(initHz); }
+    }, { rootMargin: '1200px 0px' });
+    hio.observe(sec);
+  } else {
+    window.addEventListener('load', initHz);
+  }
+  requestTick();
 
   /* 5. Curved 3D photo ring: auto-moves, drag or swipe to explore */
   var ring = document.querySelector('[data-ring]');
   if (ring) {
     var cards = Array.prototype.slice.call(ring.querySelectorAll('.ring-card'));
     var n = cards.length, offset = 0, speed = reduce ? 0 : 34, last = 0;
-    var visible = true, hover = false, drag = null;
+    var visible = !hasIO, hover = false, drag = null;
+    var cw = 0, half = 1;
+    /* Card and ring sizes are read only on start and resize, never inside the animation frame */
+    function measure() { cw = cards[0].offsetWidth; half = ring.clientWidth / 2 || 1; }
 
     function layout() {
-      var cw = cards[0].offsetWidth, pitch = cw + 18, L = n * pitch;
-      var half = ring.clientWidth / 2 || 1;
+      var pitch = cw + 18, L = n * pitch;
       cards.forEach(function (card, i) {
         var x = ((i * pitch - offset) % L + L) % L;
         if (x > L / 2) x -= L;
@@ -274,8 +304,11 @@
       requestAnimationFrame(frame);
     }
 
+    /* The ring is measured and started only when it nears the screen, so it costs nothing while the page loads */
+    var started = false;
+    function start() { if (started) return; started = true; ring.classList.add('on'); measure(); layout(); requestAnimationFrame(frame); }
     if (hasIO) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(ring);
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }, { rootMargin: '600px 0px' }).observe(ring);
     }
     ring.addEventListener('mouseenter', function () { hover = true; });
     ring.addEventListener('mouseleave', function () { hover = false; });
@@ -290,10 +323,9 @@
     function endDrag() { drag = null; ring.classList.remove('dragging'); }
     window.addEventListener('pointerup', endDrag);
     window.addEventListener('pointercancel', endDrag);
-    window.addEventListener('resize', layout);
+    window.addEventListener('resize', function () { if (started) { measure(); layout(); } });
 
-    layout();
-    requestAnimationFrame(frame);
+    if (!hasIO) start();
   }
 
   /* 5b. Gallery arrows (swipe works on its own) */
@@ -315,7 +347,8 @@
     });
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    update();
+    /* The gallery starts at its first photo; it is measured only once someone scrolls or resizes it */
+    btns[0].disabled = true; btns[1].disabled = false;
   }
 
   /* 6. Dark / light theme switch (choice is remembered on this device only) */

@@ -3,7 +3,7 @@
 Landing page for the KVGCE SEA UAE x Afthab Harish Tours group trip to Uzbekistan (10 to 14 March 2027).
 
 Plain static site. No framework, no build step, no CMS, no cookies, no tracking.
-Dark theme by default with a light theme switch in the top bar (the choice is saved in the browser's local storage on that device, not a cookie). Poster yellow accents, Geist and Geist Mono fonts (Google Fonts), and light
+Dark theme by default with a light theme switch in the top bar (the choice is saved in the browser's local storage on that device, not a cookie). Poster yellow accents, Geist and Geist Mono fonts (self-hosted in fonts/, SIL Open Font License, no Google Fonts request), and light
 scroll animations in vanilla JS (about 6 KB). Motion turns off for visitors who prefer reduced motion.
 
 ```
@@ -41,6 +41,8 @@ WhatsApp needs full URLs for the link preview. In `index.html`, replace every `h
 The page has `<meta name="robots" content="noindex, nofollow">` so it stays out of Google. It is for the alumni group only.
 
 ## Updating CSS or JS
+
+Speed (Lighthouse 100 target): fonts are self-hosted and preloaded, the hero has 720/900/1200/1600px versions with a matching preload, and everything below the first screen waits until it is near: the photo ring starts (and fetches its photos) only as it comes close, gallery photos sit in fixed 4:5 frames with `content-visibility: auto`, the itinerary is laid out and set up only when it is about 1200px away, and the lower text sections use `content-visibility: auto` with their usual heights reserved in `css/style.css`. If a lower section's content changes a lot, update its `contain-intrinsic-size` height there.
 
 Hostinger tells browsers to cache files for 7 days. After any change to `css/style.css`, `js/main.js` or an image, bump the `?v=` number in `index.html` (the CSS, JS and every `images/` link carry it) so phones load the new files.
 
