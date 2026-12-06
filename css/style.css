@@ -418,6 +418,16 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .ilist svg { width: 22px; height: 22px; color: var(--accent-fg); margin-top: 2px; }
 .ilist.no svg { color: var(--muted); }
 
+/* Included sits full width above Not included, so both panels share one width. */
+@media (min-width: 640px) {
+  #included .split { grid-template-columns: 1fr; }
+  .panel.yes .ilist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .panel.yes .ilist > li:nth-child(2) { border-top: 0; padding-top: 0; }
+  .panel.yes .ilist > li:has(.chips) { grid-column: 1 / -1; order: 1; }
+  .ilist.no { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  .ilist.no > li { border-top: 0; padding: 0; grid-template-columns: 22px auto; gap: 10px; }
+}
+
 /* ---------- Stay + flights ---------- */
 
 .grid2 { display: grid; gap: 16px; }
@@ -851,10 +861,10 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
   .day-end .day-body { padding: 36px 40px; }
   .places li { padding: 9px 0; }
 
-  #included .split { grid-template-columns: 1.55fr 1fr; align-items: start; }
-  .panel.yes .ilist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .panel.yes .ilist > li:has(.chips) { grid-column: 1 / -1; }
-  .panel.yes .ilist > li:nth-child(2) { border-top: 0; padding-top: 0; }
+  .panel.yes .ilist { grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
+  .panel.yes .ilist > li:has(.chips) { grid-column: span 2; order: 0; }
+  .panel.yes .ilist > li:nth-child(3) { border-top: 0; padding-top: 0; }
+  #included .panel { padding: 36px 40px; }
   .day.has-media .places { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
 
   .bento { grid-auto-rows: 300px; }
