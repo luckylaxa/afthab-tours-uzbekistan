@@ -43,3 +43,8 @@ The page has `<meta name="robots" content="noindex, nofollow">` so it stays out 
 ## Updating CSS or JS
 
 Hostinger tells browsers to cache files for 7 days. After any change to `css/style.css` or `js/main.js`, bump the `?v=` number on both links in `index.html` so phones load the new files.
+
+## Itinerary bus
+
+- **Laptops and desktops** (at least 1100px wide) pin the itinerary and slide the days sideways as you scroll, with a bus driving along a road with one stop per day. This only switches on if every day card fits the screen height. Otherwise, and for visitors who prefer reduced motion, the normal vertical timeline shows.
+- **Phones** keep the vertical timeline, with a small bus riding down the yellow line.

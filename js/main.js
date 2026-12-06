@@ -75,6 +75,32 @@
   var timeline = document.querySelector('.timeline');
   var fill = document.querySelector('.timeline-fill');
   var medias = document.querySelectorAll('.day-media img');
+  var sec = document.getElementById('itinerary');
+  var hz = document.querySelector('.hz');
+  var days = timeline ? timeline.querySelectorAll('.day') : [];
+  var tlBus = document.querySelector('.tl-bus');
+  var road = document.querySelector('.road');
+  var roadBus = document.querySelector('.road-bus');
+  var stops = document.querySelectorAll('.stop');
+  var hzOn = false, hzMax = 0;
+
+  /* Pin the itinerary and slide the days sideways, only when every day fits the screen */
+  function setupHz() {
+    if (!sec || !hz || days.length < 2) return;
+    sec.classList.remove('hz-on');
+    hz.style.height = '';
+    timeline.style.transform = '';
+    hzOn = false;
+    if (reduce || window.innerWidth < 1100 || window.innerHeight < 620) return;
+    sec.classList.add('hz-on');
+    for (var i = 0; i < days.length; i++) {
+      days[i].classList.add('in');
+      if (days[i].scrollHeight > days[i].clientHeight + 2) { sec.classList.remove('hz-on'); return; }
+    }
+    hzMax = (days[1].offsetLeft - days[0].offsetLeft) * (days.length - 1);
+    hz.style.height = (window.innerHeight + hzMax) + 'px';
+    hzOn = true;
+  }
   var ticking = false;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -102,10 +128,25 @@
       poster.style.setProperty('--tilt', ((1 - p) * 10).toFixed(2) + 'deg');
       poster.style.setProperty('--scale', (0.94 + p * 0.06).toFixed(3));
     }
-    if (timeline && fill) {
+    if (hzOn) {
+      var hp = clamp(-hz.getBoundingClientRect().top / hzMax, 0, 1);
+      var pos = hp * (days.length - 1);
+      timeline.style.transform = 'translate3d(' + (-hp * hzMax).toFixed(1) + 'px,0,0)';
+      for (var k = 0; k < days.length; k++) days[k].classList.toggle('is-active', k === Math.round(pos));
+      for (var m = 0; m < stops.length; m++) stops[m].classList.toggle('on', pos >= m - 0.15);
+      if (road && roadBus) {
+        road.style.setProperty('--rp', hp.toFixed(4));
+        roadBus.style.setProperty('--bx', (hp * road.clientWidth).toFixed(1) + 'px');
+        road.style.setProperty('--spin', (hp * hzMax * 2.2).toFixed(0) + 'deg');
+      }
+    } else if (timeline && fill) {
       var tr = timeline.getBoundingClientRect();
       var tp = clamp((vh * 0.55 - tr.top) / tr.height, 0, 1);
       fill.style.height = (tp * 100).toFixed(2) + '%';
+      if (tlBus) {
+        tlBus.style.top = (8 + tp * (tr.height - 16)).toFixed(1) + 'px';
+        tlBus.style.setProperty('--spin', (tp * tr.height * 2.2).toFixed(0) + 'deg');
+      }
     }
     medias.forEach(function (img) {
       var box = img.parentNode.getBoundingClientRect();
@@ -117,7 +158,14 @@
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
   window.addEventListener('scroll', requestTick, { passive: true });
   if (nav) nav.addEventListener('focusin', function () { nav.classList.remove('nav-hidden'); });
-  window.addEventListener('resize', requestTick);
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { setupHz(); requestTick(); }, 150);
+  });
+  setupHz();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setupHz(); requestTick(); });
+  window.addEventListener('load', function () { setupHz(); requestTick(); });
   onScroll();
 
   /* 5. Curved 3D photo ring: auto-moves, drag or swipe to explore */
