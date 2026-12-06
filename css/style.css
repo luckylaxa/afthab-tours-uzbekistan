@@ -464,6 +464,29 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .price-card.main .who, .price-card.main .amt small { color: rgba(11, 11, 11, 0.7); }
 .price-card.main .amt { font-size: 52px; }
 .price-card .tag { justify-self: start; font: 600 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--ink); color: var(--yellow); }
+.rating {
+  margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center;
+  padding: 20px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2);
+  color: var(--text); text-decoration: none; transition: border-color 0.3s, background-color 0.3s;
+}
+.rating:hover { border-color: var(--line-2); background: var(--hover); }
+.rating-score { font-size: 52px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.rating-body { display: grid; gap: 6px; }
+.stars { display: flex; gap: 2px; color: #FBBC04; }
+.stars svg { width: 20px; height: 20px; }
+.rating-text { font-size: 17px; line-height: 1.35; }
+.rating-text b { font-weight: 600; }
+.rating-tags { font: 500 13px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.rating-cta {
+  grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; margin-top: 10px; border-radius: 12px; border: 1px solid var(--line);
+  font: 600 17px/1.2 var(--sans); color: var(--text);
+}
+.rating-cta svg { width: 20px; height: 20px; }
+@media (min-width: 760px) {
+  .rating { grid-template-columns: auto 1fr auto; padding: 22px 24px; }
+  .rating-cta { grid-column: auto; margin-top: 0; padding: 0 20px; }
+}
 .fine { margin: 16px 0 0; color: var(--muted); font-size: 16px; }
 
 /* ---------- Tips ---------- */
