@@ -69,6 +69,8 @@
 
   /* 4. Scroll-linked effects: progress bar, photo tilt, timeline fill, image parallax */
   var bar = document.querySelector('.progress');
+  var nav = document.querySelector('.nav');
+  var lastY = Math.max(window.scrollY, 0);
   var poster = document.querySelector('.poster');
   var timeline = document.querySelector('.timeline');
   var fill = document.querySelector('.timeline-fill');
@@ -83,6 +85,15 @@
     var doc = document.documentElement;
     var max = doc.scrollHeight - vh;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+
+    /* Hide the top menu while scrolling down, show it again on scroll up or near the top */
+    if (nav) {
+      var y = Math.max(window.scrollY, 0);
+      if (y < 80 || nav.contains(document.activeElement)) nav.classList.remove('nav-hidden');
+      else if (y > lastY + 6) nav.classList.add('nav-hidden');
+      else if (y < lastY - 6) nav.classList.remove('nav-hidden');
+      if (Math.abs(y - lastY) > 6 || y < 80) lastY = y;
+    }
     if (reduce) return;
 
     if (poster) {
@@ -105,6 +116,7 @@
   }
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
   window.addEventListener('scroll', requestTick, { passive: true });
+  if (nav) nav.addEventListener('focusin', function () { nav.classList.remove('nav-hidden'); });
   window.addEventListener('resize', requestTick);
   onScroll();
 

@@ -167,7 +167,11 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
   background: var(--nav-bg);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.35s var(--ease);
 }
+/* Hides while scrolling down, comes back on any scroll up */
+.nav.nav-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
 .brand {
   display: inline-flex; align-items: center; gap: 12px;
