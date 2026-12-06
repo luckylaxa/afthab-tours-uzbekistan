@@ -162,7 +162,25 @@
     requestAnimationFrame(frame);
   }
 
-  /* 6. Sticky WhatsApp bar shows once the hero button scrolls away */
+  /* 6. Dark / light theme switch (choice is remembered on this device only) */
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#FFFFFF' : '#121112');
+    if (toggle) toggle.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
+  /* 7. Sticky WhatsApp bar shows once the hero button scrolls away */
   var cta = document.getElementById('main-cta');
   var sticky = document.getElementById('sticky');
   if (sticky) {

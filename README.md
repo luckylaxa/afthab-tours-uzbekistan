@@ -3,13 +3,13 @@
 Landing page for the KVGCE SEA UAE x Afthab Harish Tours group trip to Uzbekistan (10 to 14 March 2027).
 
 Plain static site. No framework, no build step, no CMS, no cookies, no tracking.
-Dark theme with the poster yellow, Geist and Geist Mono fonts (Google Fonts), and light
+Dark theme by default with a light theme switch in the top bar (the choice is saved in the browser's local storage on that device, not a cookie). Poster yellow accents, Geist and Geist Mono fonts (Google Fonts), and light
 scroll animations in vanilla JS (about 6 KB). Motion turns off for visitors who prefer reduced motion.
 
 ```
 index.html          the page (all content lives here)
 css/style.css       all styles
-js/main.js          animations only: text reveals, 3D photo ring, poster tilt, timeline, counters
+js/main.js          animations and the theme switch: text reveals, 3D photo ring, poster tilt, timeline, counters
 images/             poster, day photos, place/food photos (WebP + JPG), logos, link preview
 favicon.ico         favicon (Afthab mark)
 favicon-32.png
