@@ -503,7 +503,15 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .footer .brand img { height: 46px; }
 .footer .brand .kvl { height: 56px; }
 .footer p { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
-.footer .credits { font-size: 13px; margin-top: 10px; }
+.footer .credits { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.footer .credits summary {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 12px;
+  cursor: pointer; list-style: none; font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.footer .credits summary::-webkit-details-marker { display: none; }
+.footer .credits summary::after { content: "+"; font-size: 15px; }
+.footer .credits[open] summary::after { content: "\2212"; }
+.footer .credits p { margin: 4px auto 0; max-width: 640px; font-size: 13px; }
 .footer .credits a { color: var(--muted); }
 
 /* ---------- Sticky WhatsApp bar ---------- */
