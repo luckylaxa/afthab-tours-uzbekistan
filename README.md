@@ -2,21 +2,29 @@
 
 Landing page for the KVGCE SEA UAE x Afthab Harish Tours group trip to Uzbekistan (10 to 14 March 2027).
 
-Plain static site. No framework, no build step, no cookies, no tracking.
+Plain static site. No framework, no build step, no CMS, no cookies, no tracking.
+Dark theme with the poster yellow, Geist and Geist Mono fonts (Google Fonts), and light
+scroll animations in vanilla JS (about 6 KB). Motion turns off for visitors who prefer reduced motion.
 
 ```
-index.html          the page
+index.html          the page (all content lives here)
 css/style.css       all styles
-images/             hero (WebP + JPG), logos, link preview image, apple touch icon
+js/main.js          animations only: text reveals, 3D photo ring, poster tilt, timeline, counters
+images/             poster, day photos, place/food photos (WebP + JPG), logos, link preview
 favicon.ico         favicon (Afthab mark)
 favicon-32.png
 ```
+
+## Photos
+
+- Registan Square, Amir Timur Square, Charvak Reservoir and the food spread: from the Afthab Harish Tours itinerary PDF.
+- Shah-i-Zinda (Dave Meckler), Chorsu Bazaar spices (Zuyet Awarmatik), plov (Otabek Xatipov) and bread (Dasha Novikova): Unsplash, free to use. Credits are in the page footer.
 
 ## Upload to Hostinger (File Manager)
 
 1. hPanel > Websites > Add website (or Domains > Subdomains) and create the site this page will live on, for example `uzbekistan.afthabtours.com`. Keep it separate from any existing site.
 2. Open that website's File Manager and go into its `public_html` folder.
-3. Upload `index.html`, `favicon.ico`, `favicon-32.png` and the `css` and `images` folders. Keep the folder structure exactly as it is.
+3. Upload `index.html`, `favicon.ico`, `favicon-32.png` and the `css`, `js` and `images` folders. Keep the folder structure exactly as it is.
 4. Enable SSL for the domain (hPanel > Security > SSL) so the page opens on https.
 5. Open the URL on your phone and tap the WhatsApp button to test.
 

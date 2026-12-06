@@ -1,0 +1,185 @@
+/* Let's Go Uzbek! landing page motion. Vanilla JS, no libraries.
+   Every piece of content is in the HTML; this file only adds motion. */
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* 1. Split headings into words for the blur-in reveal */
+  function splitWords(root) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var parts = child.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span');
+            s.className = 'w';
+            s.style.setProperty('--i', i++);
+            s.textContent = p;
+            frag.appendChild(s);
+          });
+          child.parentNode.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          walk(child);
+        }
+      });
+    })(root);
+  }
+  document.querySelectorAll('[data-split]').forEach(splitWords);
+
+  /* 2. Reveal on scroll */
+  var revealEls = document.querySelectorAll('[data-reveal], [data-split]');
+  if (hasIO && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* 3. Count-up numbers */
+  var counters = document.querySelectorAll('[data-count]');
+  function runCount(el) {
+    var end = parseInt(el.getAttribute('data-count'), 10), start = null, dur = 1400;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+  if (hasIO && !reduce) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* 4. Scroll-linked effects: progress bar, poster tilt, timeline fill, image parallax */
+  var bar = document.querySelector('.progress');
+  var poster = document.querySelector('.poster');
+  var timeline = document.querySelector('.timeline');
+  var fill = document.querySelector('.timeline-fill');
+  var medias = document.querySelectorAll('.day-media img');
+  var ticking = false;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function onScroll() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - vh;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+    if (reduce) return;
+
+    if (poster) {
+      var r = poster.getBoundingClientRect();
+      var p = clamp((vh - r.top) / (vh * 0.75), 0, 1);
+      poster.style.setProperty('--tilt', ((1 - p) * 26).toFixed(2) + 'deg');
+      poster.style.setProperty('--scale', (0.9 + p * 0.1).toFixed(3));
+    }
+    if (timeline && fill) {
+      var tr = timeline.getBoundingClientRect();
+      var tp = clamp((vh * 0.55 - tr.top) / tr.height, 0, 1);
+      fill.style.height = (tp * 100).toFixed(2) + '%';
+    }
+    medias.forEach(function (img) {
+      var box = img.parentNode.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > vh) return;
+      var c = (box.top + box.height / 2 - vh / 2) / vh;
+      img.style.setProperty('--py', (c * -36).toFixed(1) + 'px');
+    });
+  }
+  function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick);
+  onScroll();
+
+  /* 5. Curved 3D photo ring: auto-moves, drag or swipe to explore */
+  var ring = document.querySelector('[data-ring]');
+  if (ring) {
+    var cards = Array.prototype.slice.call(ring.querySelectorAll('.ring-card'));
+    var n = cards.length, offset = 0, speed = reduce ? 0 : 34, last = 0;
+    var visible = true, hover = false, drag = null;
+
+    function layout() {
+      var cw = cards[0].offsetWidth, pitch = cw + 18, L = n * pitch;
+      var half = ring.clientWidth / 2 || 1;
+      cards.forEach(function (card, i) {
+        var x = ((i * pitch - offset) % L + L) % L;
+        if (x > L / 2) x -= L;
+        var norm = x / half;
+        var a = clamp(norm, -1.8, 1.8);
+        var z = Math.abs(a) * Math.min(110, half * 0.3);
+        var rot = -a * (half < 300 ? 24 : 30);
+        var op = clamp(1.6 - Math.abs(norm) * 0.55, 0, 1);
+        card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg)';
+        card.style.opacity = op.toFixed(3);
+        card.style.zIndex = String(100 - Math.round(Math.abs(norm) * 10));
+      });
+    }
+
+    function frame(t) {
+      var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+      last = t;
+      if (visible && !drag && !hover) offset += speed * dt;
+      if (visible) layout();
+      requestAnimationFrame(frame);
+    }
+
+    if (hasIO) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(ring);
+    }
+    ring.addEventListener('mouseenter', function () { hover = true; });
+    ring.addEventListener('mouseleave', function () { hover = false; });
+    ring.addEventListener('pointerdown', function (e) {
+      drag = { x: e.clientX, o: offset, id: e.pointerId };
+      ring.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      offset = drag.o - (e.clientX - drag.x) * 1.2;
+    });
+    function endDrag() { drag = null; ring.classList.remove('dragging'); }
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', layout);
+
+    layout();
+    requestAnimationFrame(frame);
+  }
+
+  /* 6. Sticky WhatsApp bar shows once the hero button scrolls away */
+  var cta = document.getElementById('main-cta');
+  var sticky = document.getElementById('sticky');
+  if (sticky) {
+    var link = sticky.querySelector('a');
+    var setBar = function (show) {
+      sticky.classList.toggle('show', show);
+      sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+      link.tabIndex = show ? 0 : -1;
+    };
+    if (cta && hasIO) {
+      setBar(false);
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        setBar(!e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(cta);
+    } else {
+      setBar(true);
+    }
+  }
+})();
