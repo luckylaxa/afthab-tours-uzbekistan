@@ -9,14 +9,15 @@ scroll animations in vanilla JS (about 6 KB). Motion turns off for visitors who 
 ```
 index.html          the page (all content lives here)
 css/style.css       all styles
-js/main.js          animations and the theme switch: text reveals, 3D photo ring, poster tilt, timeline, counters
-images/             poster, day photos, place/food photos (WebP + JPG), logos, link preview
+js/main.js          animations and the theme switch: text reveals, headline letter drop and ribbon, 3D photo ring, photo tilt, timeline, counters
+images/             Registan location photo, day photos, place/food photos (WebP + JPG), logos, link preview
 favicon.ico         favicon (Afthab mark)
 favicon-32.png
 ```
 
 ## Photos
 
+- The hero title is live text styled after the poster (no poster image on the page). The poster crop is still used for the WhatsApp link preview.
 - Registan Square, Amir Timur Square, Charvak Reservoir and the food spread: from the Afthab Harish Tours itinerary PDF.
 - Shah-i-Zinda (Dave Meckler), Chorsu Bazaar spices (Zuyet Awarmatik), plov (Otabek Xatipov) and bread (Dasha Novikova): Unsplash, free to use. Credits are in the page footer.
 
