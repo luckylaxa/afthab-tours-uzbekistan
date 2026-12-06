@@ -9,6 +9,8 @@
 @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500 600; font-display: swap; src: url(../fonts/geist-mono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
+  --dw-veil: rgba(26, 25, 26, 0.8);
+  --dw-chip: rgba(18, 17, 18, 0.6);
   --bg: #121112;
   --bg-2: #1A191A;
   --bg-3: #232223;
@@ -38,6 +40,8 @@
 
 /* Light theme: yellow moves from text colour to highlight colour, so text keeps strong contrast */
 [data-theme="light"] {
+  --dw-veil: rgba(246, 245, 242, 0.86);
+  --dw-chip: rgba(255, 255, 255, 0.75);
   --bg: #FFFFFF;
   --bg-2: #F6F5F2;
   --bg-3: #ECEBE6;
@@ -649,6 +653,8 @@ section[aria-labelledby="food-title"] { contain-intrinsic-size: auto 1090px; }
   transition-delay: calc(var(--i) * 70ms);
 }
 .js [data-split].in .w { opacity: 1; filter: none; transform: none; }
+/* The first screen fades and slides in without blur: blur has to be repainted every frame, which slows phones while the page loads */
+.js .hero [data-reveal], .js .hero [data-split] .w { filter: none; transition-property: opacity, transform; }
 
 /* ---------- Larger screens ---------- */
 
@@ -778,8 +784,12 @@ section[aria-labelledby="food-title"] { contain-intrinsic-size: auto 1090px; }
 }
 .sc-badge svg { width: 18px; height: 18px; flex: none; }
 #itinerary.hz-on .stopcard.daywrap { display: none; }
-.dw-icon { width: 64px; height: 64px; color: var(--muted); opacity: 0.6; }
 .daywrap .sc-body { gap: 14px; }
+/* The end-of-day photo fills the card behind the text and fades into it, so it shows however tall the text is */
+#itinerary.hz-on .stopcard.daywrap { position: relative; overflow: hidden; justify-content: flex-end; }
+.daywrap .sc-media { position: absolute; inset: 0; border-radius: inherit; }
+.daywrap .sc-body { position: relative; padding-top: 72px; background: linear-gradient(to bottom, transparent, var(--dw-veil) 64px); }
+.daywrap .pill-row.stay, .daywrap .chips li { background: var(--dw-chip); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .dw-opt { display: grid; gap: 8px; }
 .dw-opt .chips { margin: 0; }
 

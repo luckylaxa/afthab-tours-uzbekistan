@@ -70,7 +70,7 @@
   /* 4. Scroll-linked effects: progress bar, photo tilt, timeline fill, image parallax */
   var bar = document.querySelector('.progress');
   var nav = document.querySelector('.nav');
-  var lastY = Math.max(window.scrollY, 0);
+  var lastY = -1; /* read on the first frame, so the script never forces an early page layout */
   var poster = document.querySelector('.poster');
   var timeline = document.querySelector('.timeline');
   var fill = document.querySelector('.timeline-fill');
@@ -171,6 +171,7 @@
     /* Hide the top menu while scrolling down, show it again on scroll up or near the top */
     if (nav) {
       var y = Math.max(window.scrollY, 0);
+      if (lastY < 0) lastY = y;
       if (y < 80 || nav.contains(document.activeElement)) nav.classList.remove('nav-hidden');
       else if (y > lastY + 6) nav.classList.add('nav-hidden');
       else if (y < lastY - 6) nav.classList.remove('nav-hidden');
