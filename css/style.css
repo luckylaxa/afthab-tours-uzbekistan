@@ -463,6 +463,8 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .price-card.main { grid-column: 1 / -1; background: var(--yellow); color: var(--ink); border-color: transparent; }
 .price-card.main .who, .price-card.main .amt small { color: rgba(11, 11, 11, 0.7); }
 .price-card.main .amt { font-size: 52px; }
+.price-card .tag { justify-self: start; font: 600 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--ink); color: var(--yellow); }
+.price-card .incl { font-size: 17px; line-height: 1.45; color: rgba(11, 11, 11, 0.78); padding-top: 12px; border-top: 1px solid rgba(11, 11, 11, 0.15); }
 .fine { margin: 16px 0 0; color: var(--muted); font-size: 16px; }
 
 /* ---------- Tips ---------- */
