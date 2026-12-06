@@ -39,3 +39,7 @@ WhatsApp needs full URLs for the link preview. In `index.html`, replace every `h
 ## Search engines
 
 The page has `<meta name="robots" content="noindex, nofollow">` so it stays out of Google. It is for the alumni group only.
+
+## Updating CSS or JS
+
+Hostinger tells browsers to cache files for 7 days. After any change to `css/style.css` or `js/main.js`, bump the `?v=` number on both links in `index.html` so phones load the new files.
