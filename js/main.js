@@ -67,7 +67,7 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* 4. Scroll-linked effects: progress bar, poster tilt, timeline fill, image parallax */
+  /* 4. Scroll-linked effects: progress bar, photo tilt, timeline fill, image parallax */
   var bar = document.querySelector('.progress');
   var poster = document.querySelector('.poster');
   var timeline = document.querySelector('.timeline');
@@ -88,8 +88,8 @@
     if (poster) {
       var r = poster.getBoundingClientRect();
       var p = clamp((vh - r.top) / (vh * 0.75), 0, 1);
-      poster.style.setProperty('--tilt', ((1 - p) * 26).toFixed(2) + 'deg');
-      poster.style.setProperty('--scale', (0.9 + p * 0.1).toFixed(3));
+      poster.style.setProperty('--tilt', ((1 - p) * 10).toFixed(2) + 'deg');
+      poster.style.setProperty('--scale', (0.94 + p * 0.06).toFixed(3));
     }
     if (timeline && fill) {
       var tr = timeline.getBoundingClientRect();

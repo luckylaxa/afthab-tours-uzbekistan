@@ -17,7 +17,7 @@ favicon-32.png
 
 ## Photos
 
-- The hero headline (LET'S GO, UZBEK! and the ribbon) is cut out of the original poster artwork and placed on black in three layers (images/headline-*.webp) so it can animate. The poster crop is also used for the WhatsApp link preview.
+- The hero is plain text in the site font (Geist) with the Registan Square photo below it, nothing written over the photo. The poster crop is used only for the WhatsApp link preview.
 - Registan Square, Amir Timur Square, Charvak Reservoir and the food spread: from the Afthab Harish Tours itinerary PDF.
 - Shah-i-Zinda (Dave Meckler), Chorsu Bazaar spices (Zuyet Awarmatik), plov (Otabek Xatipov) and bread (Dasha Novikova): Unsplash, free to use. Credits are in the page footer.
 
