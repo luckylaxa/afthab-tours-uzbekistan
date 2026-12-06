@@ -27,7 +27,7 @@ favicon-32.png
 
 1. hPanel > Websites > Add website (or Domains > Subdomains) and create the site this page will live on, for example `uzbekistan.afthabtours.com`. Keep it separate from any existing site.
 2. Open that website's File Manager and go into its `public_html` folder.
-3. Upload `index.html`, `.htaccess`, `favicon.ico`, `favicon-32.png` and the `css`, `js`, `fonts` and `images` folders. Keep the folder structure exactly as it is.
+3. Upload `index.html`, `.htaccess`, `robots.txt`, `sitemap.xml`, `favicon.ico`, `favicon-32.png` and the `css`, `js`, `fonts` and `images` folders. Keep the folder structure exactly as it is.
 4. Enable SSL for the domain (hPanel > Security > SSL) so the page opens on https.
 5. Turn on the website's cache (hPanel > Websites > Performance > Cache) so the Hostinger CDN serves the page from its edge.
 6. After every later upload, clear the cache (hPanel > Websites > Performance > Cache > Clear cache) so the new page shows at once.
@@ -41,7 +41,9 @@ WhatsApp needs full URLs for the link preview. In `index.html`, replace every `h
 
 ## Search engines
 
-The page has `<meta name="robots" content="noindex, nofollow">` so it stays out of Google. It is for the alumni group only.
+The page is open to search engines: `<meta name="robots" content="index, follow">`, a canonical link, a `robots.txt`, a `sitemap.xml` and TouristTrip structured data built only from facts shown on the page (dates, places, starting price, organiser). If the page moves to its own domain, replace `https://revived-gold-partridge-11.hostingersite.com/` with the new address in `index.html` (canonical, og:url, og:image, twitter:image and the structured data), `robots.txt` and `sitemap.xml`.
+
+Hostinger serves its own robots.txt on temporary `*.hostingersite.com` addresses and blocks Google there, so Google only indexes the page once it is on a real domain. To keep the page out of search again, set the robots meta tag back to `noindex, nofollow`.
 
 ## Updating CSS or JS
 
