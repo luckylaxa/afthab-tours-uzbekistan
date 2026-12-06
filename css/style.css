@@ -3,10 +3,8 @@
    Theme: dark canvas, poster yellow accent, Geist + Geist Mono. */
 
 /* Fonts are self-hosted (SIL Open Font License), so no third-party requests */
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(../fonts/geist-latin.woff2) format("woff2"); unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2193, U+2212; }
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(../fonts/geist-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500 600; font-display: swap; src: url(../fonts/geist-mono-latin.woff2) format("woff2"); unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2193, U+2212; }
-@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500 600; font-display: swap; src: url(../fonts/geist-mono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(../fonts/geist-latin.woff2?v=3) format("woff2"); unicode-range: U+0020-007E, U+00A0, U+00B0, U+00B7, U+00D3, U+00D7, U+00F3, U+0106-0107, U+0160-0161, U+2013, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2212; }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500 600; font-display: swap; src: url(../fonts/geist-mono-latin.woff2?v=3) format("woff2"); unicode-range: U+0020-007E, U+00A0, U+00B0, U+00B7, U+00D3, U+00D7, U+00F3, U+0106-0107, U+0160-0161, U+2013, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2212; }
 
 :root {
   --dw-veil: rgba(26, 25, 26, 0.8);
@@ -653,8 +651,9 @@ section[aria-labelledby="food-title"] { contain-intrinsic-size: auto 1090px; }
   transition-delay: calc(var(--i) * 70ms);
 }
 .js [data-split].in .w { opacity: 1; filter: none; transform: none; }
-/* The first screen fades and slides in without blur: blur has to be repainted every frame, which slows phones while the page loads */
-.js .hero [data-reveal], .js .hero [data-split] .w { filter: none; transition-property: opacity, transform; }
+/* The first screen is visible from the very first paint and only slides up a little, so nothing waits for the script */
+@keyframes rise { from { transform: translateY(18px); } }
+.rise { animation: rise 0.7s var(--ease) both; animation-delay: var(--d, 0s); }
 
 /* ---------- Larger screens ---------- */
 
