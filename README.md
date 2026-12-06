@@ -18,7 +18,7 @@ favicon-32.png
 ## Photos
 
 - The hero is plain text in the site font (Geist) with a sunset photo of the Gur-e-Amir Mausoleum in Samarkand below it (Nicky Onthemove, Unsplash) (images/hero-*), nothing written over the photo. The poster crop is used only for the WhatsApp link preview.
-- The swipe gallery (images/gallery/) has 14 mixed photos: an Uzbek dancer, people in silk and ikat at the Registan, Chimgan and Amirsoy mountains, mountain lakes, spring blossom, plov, a fruit bazaar, a glass of red wine, and Registan and Gur-e-Amir at golden hour and at night. Unsplash photos, shown for inspiration, credits in the footer. The wine photo is mood only, not something the package includes.
+- The swipe gallery (images/gallery/) has 14 mixed photos: an Uzbek dancer, people in silk and ikat at the Registan, Chimgan and Amirsoy mountains, mountain lakes, spring blossom, plov, a fruit bazaar, a glass of red wine, and Registan and Gur-e-Amir at golden hour and at night. Unsplash photos, shown for inspiration, credits in the footer. The wine photo is mood only, not something the package includes. The Stay and flights cards (images/stay/) show Tashkent and Samarkand at night and two views from an aircraft window; they are city and mood photos, not the hotel or the aircraft, and the page says so.
 - Registan Square, Amir Timur Square, Charvak Reservoir and the food spread: from the Afthab Harish Tours itinerary PDF.
 - Shah-i-Zinda (Dave Meckler), Chorsu Bazaar spices (Zuyet Awarmatik), plov (Otabek Xatipov) and bread (Dasha Novikova): Unsplash, free to use. Credits are in the page footer.
 
